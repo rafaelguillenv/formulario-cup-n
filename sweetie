@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro Sweetie - Día de Muertos</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Rock+Salt&display=swap" rel="stylesheet">
+  
+  <!-- QR Code Library -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <style>
+    /* === Colores Día de Muertos === */
+    :root {
+      --purple: #5d0865;
+      --yellow: #fae53a;
+      --pink: #ed3196;
+      --blue: #6a91cf;
+      --orange: #f18018;
+      --bg: #fff2f7;
+      --text: #3d1a3d;
+    }
+
+    * { box-sizing: border-box; margin:0; padding:0; font-family: 'Baloo 2', cursive; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    header {
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+
+    header img {
+      max-width: 120px;
+      margin-bottom: 1rem;
+    }
+
+    header h1 {
+      font-family: 'Rock Salt', cursive;
+      font-size: 1.8rem;
+      color: var(--purple);
+      margin-bottom: 0.5rem;
+    }
+
+    form {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 25px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      width: 90%;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    form input {
+      padding: 0.8rem;
+      border-radius: 12px;
+      border: 2px solid var(--purple);
+      font-size: 1rem;
+    }
+
+    form input:focus {
+      outline: none;
+      border-color: var(--pink);
+      box-shadow: 0 0 5px var(--pink);
+    }
+
+    form button {
+      background-color: var(--orange);
+      color: white;
+      border: none;
+      padding: 1rem;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    form button:hover {
+      background-color: var(--pink);
+    }
+
+    .privacy {
+      font-size: 0.8rem;
+      text-align: center;
+      color: #666;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.8rem;
+      color: #999;
+    }
+
+    footer a {
+      margin: 0 0.5rem;
+      color: var(--pink);
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    /* === Modal Cupón === */
+    .modal {
+      position: fixed;
+      top:0; left:0; right:0; bottom:0;
+      background: rgba(0,0,0,0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      visibility: hidden;
+      opacity: 0;
+      transition: 0.3s;
+    }
+
+    .modal.active {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .coupon {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 25px;
+      text-align: center;
+      position: relative;
+      max-width: 350px;
+      width: 90%;
+      border: 5px dashed var(--purple);
+    }
+
+    .coupon h2 { color: var(--purple); margin-bottom: 1rem; font-family: 'Rock Salt', cursive; }
+    .coupon p { margin: 0.5rem 0; font-weight: 500; }
+
+    #qrcode { margin: 1rem auto; }
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--purple);
+    }
+
+    .download-btn {
+      margin-top: 1rem;
+      padding: 0.8rem 1rem;
+      background: var(--yellow);
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    @media (max-width: 480px){
+      header h1 { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <img src="https://i.ibb.co/ZYW3VTp/logo.png" alt="Sweetie Logo">
+  <h1>¡Únete a la familia Sweetie y endulza tu día!</h1>
+</header>
+
+<form id="registrationForm">
+  <input type="text" name="name" placeholder="Nombre completo" required>
+  <input type="email" name="email" placeholder="Correo electrónico" required>
+  <input type="tel" name="phone" placeholder="Número de teléfono (opcional)">
+  <input type="date" name="birthday" placeholder="Fecha de nacimiento (opcional)">
+  <button type="submit">¡Quiero mi Frappe!</button>
+  <p class="privacy">Tus datos son dulces y estarán seguros con nosotros. Consulta nuestra <a href="#">política de privacidad</a>.</p>
+</form>
+
+<footer>
+  <div>
+    <a href="https://www.instagram.com/sw
